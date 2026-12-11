@@ -1,0 +1,216 @@
+{
+  "spec": "load-bearing/survey-report",
+  "version": "0.1",
+  "app": {
+    "id": "corvalle-deposit-ledger",
+    "name": "Deposit ledger",
+    "org": "Corvalle Bank Group",
+    "industry": "Banking",
+    "stack": "COBOL and CICS on a mainframe, batch overnight",
+    "since": 1991,
+    "owner": "Head of Core Banking Platforms"
+  },
+  "surveyed_on": "2026-12-08",
+  "surveyors": [
+    {
+      "role": "Lead surveyor"
+    },
+    {
+      "role": "App owner"
+    },
+    {
+      "role": "Security architect"
+    },
+    {
+      "role": "Forward deployed engineer"
+    }
+  ],
+  "scope": "Agents read balances and holds, and draft account holds for a person to approve. No agent posts money.",
+  "checks": {
+    "security": {
+      "score": 3,
+      "evidence": [
+        "Mainframe security profiles reviewed: a separate ID per batch job and per transaction region",
+        "Access review 2026-Q3 signed off"
+      ],
+      "source": "person"
+    },
+    "crypto": {
+      "score": 2,
+      "evidence": [
+        "Cryptography inventory 2026-10: RSA-2048 and ECDH on 14 links, no retired algorithms",
+        "Post-quantum plan drafted, not yet tested"
+      ],
+      "source": "person"
+    },
+    "load": {
+      "score": 3,
+      "evidence": [
+        "Peak test 2026-06: 9x current online volume on read transactions",
+        "Idempotent posting through the existing reference-number check"
+      ],
+      "source": "person"
+    },
+    "lifecycle": {
+      "score": 3,
+      "evidence": [
+        "Operating system and transaction server on supported releases until at least 2029",
+        "Vendor support contract renewed 2026"
+      ],
+      "source": "person"
+    },
+    "compliance": {
+      "score": 3,
+      "evidence": [
+        "Rules map: data protection, banking operational resilience (DORA), internal model-risk policy",
+        "Evidence pulled from audit logs"
+      ],
+      "source": "person"
+    },
+    "interfaces": {
+      "score": 1,
+      "evidence": [
+        "Only 3270 screens and nightly batch files; 212 screen maps; no API"
+      ],
+      "source": "person"
+    },
+    "data": {
+      "score": 3,
+      "evidence": [
+        "Ledger reconciled daily to the general ledger",
+        "Customer fields tagged for masking in the 2025 data program"
+      ],
+      "source": "person"
+    },
+    "tests": {
+      "score": 1,
+      "evidence": [
+        "No automated tests; nightly batch outputs kept for 90 days and can be replayed"
+      ],
+      "source": "person"
+    },
+    "observability": {
+      "score": 2,
+      "evidence": [
+        "Transaction logs carry user ID and terminal ID, not agent ID",
+        "No cross-system traces"
+      ],
+      "source": "person"
+    },
+    "people": {
+      "score": 1,
+      "evidence": [
+        "One engineer knows the overnight batch chain; retires in 2027",
+        "Batch documentation last updated 2016"
+      ],
+      "source": "person"
+    }
+  },
+  "stress_tests": [
+    {
+      "id": "traffic",
+      "result": "fails",
+      "weakest": [
+        "interfaces"
+      ]
+    },
+    {
+      "id": "injection",
+      "result": "holds",
+      "weakest": [
+        "security",
+        "data"
+      ]
+    },
+    {
+      "id": "stolen-key",
+      "result": "strains",
+      "weakest": [
+        "observability"
+      ]
+    },
+    {
+      "id": "harvest",
+      "result": "strains",
+      "weakest": [
+        "crypto"
+      ]
+    },
+    {
+      "id": "eol",
+      "result": "fails",
+      "weakest": [
+        "tests"
+      ]
+    },
+    {
+      "id": "new-rule",
+      "result": "fails",
+      "weakest": [
+        "tests"
+      ]
+    },
+    {
+      "id": "expert-leaves",
+      "result": "fails",
+      "weakest": [
+        "people",
+        "tests"
+      ]
+    }
+  ],
+  "verdict": {
+    "decision": "wrap",
+    "rule": 4,
+    "because": [
+      "crypto",
+      "interfaces",
+      "tests",
+      "observability",
+      "people"
+    ]
+  },
+  "next_actions": [
+    {
+      "check": "interfaces",
+      "action": "Wrap it: build read-only adapters first (Retrofit)."
+    },
+    {
+      "check": "tests",
+      "action": "Pin today's behavior with characterization tests built from recorded traffic."
+    },
+    {
+      "check": "people",
+      "action": "Pair them with a second person now and write down what they know."
+    },
+    {
+      "check": "crypto",
+      "action": "Prove you can swap algorithms: change one in a test environment."
+    },
+    {
+      "check": "observability",
+      "action": "Add distributed tracing (OpenTelemetry) along the agent's path."
+    },
+    {
+      "check": "security",
+      "action": "Red-team it against the OWASP Top 10 for Agentic Applications once a year."
+    },
+    {
+      "check": "load",
+      "action": "Add per-agent budgets and back-pressure."
+    },
+    {
+      "check": "lifecycle",
+      "action": "Keep the bill of materials current and watch end-of-life dates in Upkeep."
+    },
+    {
+      "check": "compliance",
+      "action": "Add a human-review path for high-impact actions."
+    },
+    {
+      "check": "data",
+      "action": "Add freshness checks the agent can read."
+    }
+  ],
+  "resurvey_by": "2027-06-08"
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://muthu4all.github.io/load-bearing/spec/schemas/verdict-card.schema.json",
+  "title": "Load-Bearing verdict card",
+  "description": "The one-page summary of a survey report, for the app owner and the CIO's portfolio view. It points to its report by SHA-256.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec", "version", "app", "surveyed_on", "decision", "line", "walls", "fit_out", "stress", "top_actions", "resurvey_by", "signed_by", "report_sha256"],
+  "properties": {
+    "spec": {"const": "load-bearing/verdict-card", "description": "Identifies the document type."},
+    "version": {"const": "0.1", "description": "Spec version this document follows."},
+    "app": {"type": "object", "additionalProperties": false, "required": ["id", "name", "org"],
+      "properties": {"id": {"type": "string", "pattern": "^[a-z0-9-]+$"}, "name": {"type": "string", "minLength": 1}, "org": {"type": "string", "minLength": 1},
+                     "stack": {"type": "string"}, "since": {"type": "integer"}}},
+    "surveyed_on": {"type": "string", "format": "date"},
+    "decision": {"enum": ["keep", "wrap", "upgrade", "replace"], "description": "The override's decision if there is one, else the computed one."},
+    "overridden": {"type": "boolean", "description": "True when a person overrode the computed verdict; the report keeps both."},
+    "line": {"type": "string", "minLength": 1, "description": "The verdict in one line."},
+    "walls": {"$ref": "#/$defs/walls"},
+    "fit_out": {"$ref": "#/$defs/fit"},
+    "stress": {"type": "object", "additionalProperties": false, "required": ["holds", "strains", "fails"],
+      "properties": {"holds": {"type": "integer", "minimum": 0, "maximum": 7}, "strains": {"type": "integer", "minimum": 0, "maximum": 7},
+                     "fails": {"type": "integer", "minimum": 0, "maximum": 7},
+                     "failing": {"type": "array", "items": {"type": "string"}, "description": "Ids of the stress tests that fail."}}},
+    "top_actions": {"type": "array", "maxItems": 3, "description": "The three next steps that matter most.",
+      "items": {"type": "object", "additionalProperties": false, "required": ["check", "action"],
+        "properties": {"check": {"type": "string"}, "action": {"type": "string", "minLength": 1}}}},
+    "resurvey_by": {"type": ["string", "null"], "format": "date"},
+    "signed_by": {"type": "object", "additionalProperties": false, "required": ["role"],
+      "properties": {"role": {"type": "string", "minLength": 1}, "name": {"type": "string"}}},
+    "report_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$", "description": "SHA-256 of the survey report file this card summarizes."}
+  },
+  "$defs": {
+    "score": {"type": "integer", "minimum": 0, "maximum": 4},
+    "walls": {"type": "object", "additionalProperties": false, "required": ["security", "crypto", "load", "lifecycle", "compliance"],
+      "properties": {"security": {"$ref": "#/$defs/score"}, "crypto": {"$ref": "#/$defs/score"}, "load": {"$ref": "#/$defs/score"},
+                     "lifecycle": {"$ref": "#/$defs/score"}, "compliance": {"$ref": "#/$defs/score"}}},
+    "fit": {"type": "object", "additionalProperties": false, "required": ["interfaces", "data", "tests", "observability", "people"],
+      "properties": {"interfaces": {"$ref": "#/$defs/score"}, "data": {"$ref": "#/$defs/score"}, "tests": {"$ref": "#/$defs/score"},
+                     "observability": {"$ref": "#/$defs/score"}, "people": {"$ref": "#/$defs/score"}}}
+  }
+}

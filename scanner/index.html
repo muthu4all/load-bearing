@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>lb-scan · the Load-Bearing scanner</title>
+<meta name="description" content="lb-scan reads a code repository on your own machine and fills in part of the Survey: end-of-life runtimes, a cryptography inventory, committed secrets, tests and pipelines, tracing, API descriptions and owners. One Python file, no dependencies, MIT licensed.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/load-bearing/scanner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Node.js 16. Out of support since 2023. Found in 4 seconds.">
+<meta property="og:description" content="lb-scan: one Python file that reads your repository locally and fills in part of the Survey. MIT licensed.">
+<meta property="og:url" content="https://muthu4all.github.io/load-bearing/scanner/">
+<meta property="og:image" content="https://muthu4all.github.io/load-bearing/assets/og/scanner.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Node.js 16. Out of support since 2023. Found in 4 seconds.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Node.js 16. Out of support since 2023. Found in 4 seconds.">
+<meta name="twitter:description" content="lb-scan: one Python file that reads your repository locally and fills in part of the Survey. MIT licensed.">
+<meta name="twitter:image" content="https://muthu4all.github.io/load-bearing/assets/og/scanner.png">
+<meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12151B" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lb-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500..800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6" style="fill:var(--ink)"/><rect x="6" y="8" width="20" height="4" rx="1" style="fill:var(--acc)"/><rect x="8" y="12" width="4" height="13" style="fill:var(--paper)"/><rect x="20" y="12" width="4" height="13" style="fill:var(--paper)"/><rect x="14" y="12" width="4" height="13" style="fill:var(--paper)" opacity=".55"/></svg><span>Load-Bearing</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Overview</a></li>
+    <li><a class="link" href="../survey/">The Survey</a></li>
+    <li><a class="link" href="../spec/">Spec</a></li>
+    <li><a class="link" href="../explore/">Explore</a></li>
+    <li><a class="link" href="../walkthroughs/">Walkthroughs</a></li>
+    <li><a class="link" href="../handover/">Handover</a></li>
+    <li><a class="link" href="../scanner/" aria-current="page">Scanner</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/load-bearing" target="_blank" rel="noopener" title="Star load-bearing on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<section class="hero solo">
+  <div>
+    <div class="eyebrow">lb-scan · one Python file · MIT</div>
+    <h1>A scanner that fills in <span class="hl">part of the Survey</span></h1>
+    <p class="lede"><code>lb-scan</code> reads a code repository on your own machine and suggests scores for the seven checks code can reveal, with every finding's file and line. It writes a scan file the <a href="../explore/">explorer</a> can load, and a one-page summary. It needs Python 3.9 or newer and nothing else, and it never sends your code anywhere.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/muthu4all/load-bearing/tree/main/scanner" target="_blank" rel="noopener">Get it on GitHub</a>
+      <a class="btn" href="lb_scan.py" download>Download lb_scan.py</a>
+      <a class="btn" href="../explore/">Load a scan in the explorer</a>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="run-h">
+  <div class="head">
+    <div class="eyebrow">Run it</div>
+    <h2 id="run-h">Four commands</h2>
+  </div>
+  <pre><code>python lb_scan.py path/to/your-app
+python lb_scan.py path/to/your-app --out your-app.scan.json --md your-app.summary.md
+python lb_scan.py path/to/your-app --context AGENTS.md   # a draft brief for your team and its AI coding tools
+python lb_scan.py path/to/your-app --online      # refresh end-of-life dates from endoflife.date first</code></pre>
+  <h3 style="margin:26px 0 12px">What you see <span class="illus">Fictional test app</span></h3>
+  <pre><code>lb-scan 0.2.0 - node16 (9 files)
+End-of-life data: endoflife.date (bundled snapshot), as of 2026-12-08
+
+Check          Score  Why
+lifecycle      1/4    Node.js 16 is out of support; a supported version exists.
+security       1/4    Secrets are committed to the repository.
+crypto         2/4    RSA or elliptic-curve only, no retired algorithms.
+tests          2/4    Tests exist but no CI runs them on every change.
+observability  2/4    Logging, but no tracing across systems.
+interfaces     2/4    HTTP routes but no API description.
+people         2/4    README, but no git history to count people.
+
+Not seen (a person has to survey): load, data, compliance</code></pre>
+  <div class="prose">
+    <p>The first prints a short summary in the terminal. The second also writes the scan file and a Markdown summary you can paste into a ticket. The third writes a draft <code>AGENTS.md</code>, the shared brief of the <a href="../handover/">Handover Pack</a>. Load the scan file in the <a href="../explore/">explorer</a> to start a survey from it: the checks the scanner scored come prefilled and marked "from scan", and the ones it can't see are marked "needs a person".</p>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="what-h">
+  <div class="head">
+    <div class="eyebrow">What it looks at</div>
+    <h2 id="what-h">Seven checks it can see, three it can't</h2>
+    <p>The scanner suggests 0 to 3, never 4: a 4 needs evidence a person has checked. Its confidence is never "high", because code alone can't prove a check.</p>
+  </div>
+  <div class="scroll-x"><table style="min-width:980px"><thead><tr><th>Check</th><th><span class="lvl l0">0</span></th><th><span class="lvl l1">1</span></th><th><span class="lvl l2">2</span></th><th><span class="lvl l3">3</span></th></tr></thead><tbody><tr><td><b>End of life</b></td><td>Something long out of support with no successor on the same line (Struts 1, AngularJS, Python 2), or out of support for more than 5 years</td><td>Out of support, but a supported version exists</td><td>Something ends within 18 months, or no automated dependency updates</td><td>Everything supported for 18 months or more, with Dependabot or Renovate</td></tr><tr><td><b>Encryption</b></td><td>Never suggested: it can't see inside vendored code and binaries</td><td>Retired algorithms (MD5 or SHA-1 for passwords or signatures, DES, 3DES, RC4, ECB), RSA under 2048 bits, or TLS 1.0, 1.1 or SSL allowed</td><td>RSA or elliptic-curve only, no retired algorithms (quantum-vulnerable, so plan the move)</td><td>Post-quantum algorithms in use, or all cryptography behind one module</td></tr><tr><td><b>Security</b></td><td>Never suggested</td><td>Secrets committed: cloud keys, private keys, tokens, literal passwords, a .env file</td><td>No secrets found, but no sign of a secrets manager</td><td>No secrets, signs of a vault or secrets manager, plus CODEOWNERS or SECURITY.md</td></tr><tr><td><b>Tests</b></td><td>Never suggested</td><td>No test files</td><td>Tests, but no pipeline runs them</td><td>Tests, and a pipeline that runs them</td></tr><tr><td><b>Traces</b></td><td>Never suggested</td><td>No logging library, or plain prints only</td><td>Logging, but no tracing</td><td>Tracing (OpenTelemetry and others)</td></tr><tr><td><b>Interfaces</b></td><td>Never suggested</td><td>Nothing machine-readable</td><td>HTTP routes, but no API description</td><td>An OpenAPI, GraphQL or gRPC description, or an MCP server</td></tr><tr><td><b>People</b></td><td>Never suggested</td><td>No README, or one active author in the last 12 months</td><td>Two or three active authors, or no git history to count</td><td>Four or more active authors, with CODEOWNERS and docs</td></tr></tbody></table></div><p class="muted small" style="margin-top:12px">It reads package.json, .nvmrc, requirements and pyproject files, pom.xml and build.gradle, .csproj, composer.json, Gemfile, go.mod and Dockerfile FROM lines. End-of-life dates come from a bundled snapshot of <a href="https://endoflife.date/" target="_blank" rel="noopener">endoflife.date</a> (as of 8 December 2026). Full rules: <a href="https://github.com/muthu4all/load-bearing/blob/main/scanner/README.md" target="_blank" rel="noopener">scanner/README.md</a>.</p>
+</section>
+
+<section class="block" aria-labelledby="cant-h">
+  <div class="head">
+    <div class="eyebrow">Honest limits</div>
+    <h2 id="cant-h">What a person still has to survey</h2>
+  </div>
+  <ul class="hard">
+    <li><b>Load at agent scale.</b>Whether the app survives 100 times today's callers is a load test, not a code reading.</li>
+    <li><b>Data readiness.</b>Whether the data is right, current and allowed for this purpose lives in the data and in people's heads.</li>
+    <li><b>Rules that apply.</b>Which laws and sector rules cover agent use depends on what agents will do and where.</li>
+    <li><b>Identities.</b>Code can show committed secrets and a vault in use. It can't prove each agent gets its own identity and least-privilege scopes.</li>
+    <li><b>Vendor products.</b>Cryptography and end-of-life risks inside products you didn't write mostly don't show up in your repository.</li>
+    <li><b>Pattern matching.</b>The scanner matches patterns. It will miss things and flag a few false alarms. Treat every finding as a lead to check.</li>
+  </ul>
+</section>
+
+<section class="block" aria-labelledby="priv-h">
+  <div class="head">
+    <div class="eyebrow">Privacy</div>
+    <h2 id="priv-h">Your code stays on your machine</h2>
+  </div>
+  <div class="prose">
+    <ul class="arrow">
+      <li>It reads files locally and writes paths relative to the folder you scanned, never your machine's own paths.</li>
+      <li>A secret it finds is reported by kind, file and line. The value itself is never written anywhere.</li>
+      <li>It counts commit authors to gauge how many people know the code, but never writes their names or emails.</li>
+      <li>The only network call is the optional <code>--online</code> refresh, which fetches public end-of-life dates from <a href="https://endoflife.date/" target="_blank" rel="noopener">endoflife.date</a>. Without it, the scanner uses the dates bundled with it.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="help-h">
+  <div class="head">
+    <div class="eyebrow">Help it see more</div>
+    <h2 id="help-h">Rules for stacks it doesn't know yet</h2>
+  </div>
+  <div class="prose">
+    <p>The first version knows the common runtimes and frameworks. If your estate runs on something it doesn't recognize, open an issue with a small example repository, or send a pull request with a rule and a test fixture. The scan format is an open <a href="../spec/#scan">schema</a>, so other scanners can write it too.</p>
+  </div>
+</section>
+<aside class="wwm" aria-label="Work with me"><p><strong>Want your estate surveyed before agents arrive?</strong> I help teams run the Survey, retrofit the walls and hand the app over to people and AI tools safely.</p><a class="btn primary" href="../work-with-me/">Work with me &#8594;</a></aside>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Load-Bearing is an open framework by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code, scanner and schemas: MIT · <a href="https://github.com/muthu4all/load-bearing" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a>, <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a>, <a href="https://muthu4all.github.io/proof-before-price/">Proof Before Price</a> and <a href="https://muthu4all.github.io/agent-motifs/">Agent Motifs</a>. Every company and number in the examples is illustrative.</div>
+</footer>
+</div>
+</body>
+</html>

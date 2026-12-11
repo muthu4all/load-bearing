@@ -1,0 +1,213 @@
+{
+  "spec": "load-bearing/survey-report",
+  "version": "0.1",
+  "app": {
+    "id": "larkmere-order-service",
+    "name": "Storefront and order service",
+    "org": "Larkmere",
+    "industry": "Retail",
+    "stack": "Containers on a cloud platform, documented APIs, tracing",
+    "since": 2024,
+    "owner": "Head of Commerce Engineering"
+  },
+  "surveyed_on": "2026-12-08",
+  "surveyors": [
+    {
+      "role": "Lead surveyor"
+    },
+    {
+      "role": "App owner"
+    },
+    {
+      "role": "Security architect"
+    },
+    {
+      "role": "AgentOps engineer"
+    }
+  ],
+  "scope": "Shopping agents (the customer's own, and Larkmere's) search, order, change and return.",
+  "checks": {
+    "security": {
+      "score": 3,
+      "evidence": [
+        "An identity per calling agent with scoped tokens",
+        "Injection screening on product reviews and chat input",
+        "Audit log of every call"
+      ],
+      "source": "person"
+    },
+    "crypto": {
+      "score": 3,
+      "evidence": [
+        "Cryptography behind one internal library",
+        "Hybrid post-quantum key exchange tested on the payment link"
+      ],
+      "source": "person"
+    },
+    "load": {
+      "score": 3,
+      "evidence": [
+        "Load test 2026-08: 120x baseline reads",
+        "Idempotency keys on every order write",
+        "Cost per 1,000 calls tracked"
+      ],
+      "source": "person"
+    },
+    "lifecycle": {
+      "score": 3,
+      "evidence": [
+        "All runtimes supported past 2028",
+        "Automated dependency updates",
+        "Software bill of materials per release"
+      ],
+      "source": "person"
+    },
+    "compliance": {
+      "score": 3,
+      "evidence": [
+        "Rules map: consumer protection, data protection, the EU AI Act where it applies",
+        "Evidence generated from logs"
+      ],
+      "source": "person"
+    },
+    "interfaces": {
+      "score": 4,
+      "evidence": [
+        "MCP tools for search, order, change and return with scopes, dry runs and a 30-minute undo"
+      ],
+      "source": "person"
+    },
+    "data": {
+      "score": 3,
+      "evidence": [
+        "Catalog quality measured weekly",
+        "Personal data tagged and masked for agents",
+        "Lineage for price and stock"
+      ],
+      "source": "person"
+    },
+    "tests": {
+      "score": 3,
+      "evidence": [
+        "Characterization and end-to-end tests on order paths, on every change"
+      ],
+      "source": "person"
+    },
+    "observability": {
+      "score": 3,
+      "evidence": [
+        "OpenTelemetry traces end to end; every agent action searchable"
+      ],
+      "source": "person"
+    },
+    "people": {
+      "score": 3,
+      "evidence": [
+        "Team of eight with a named owner",
+        "Documentation current as of 2026-11"
+      ],
+      "source": "person"
+    }
+  },
+  "stress_tests": [
+    {
+      "id": "traffic",
+      "result": "holds",
+      "weakest": [
+        "load",
+        "observability"
+      ]
+    },
+    {
+      "id": "injection",
+      "result": "holds",
+      "weakest": [
+        "security",
+        "data"
+      ]
+    },
+    {
+      "id": "stolen-key",
+      "result": "holds",
+      "weakest": [
+        "security",
+        "observability"
+      ]
+    },
+    {
+      "id": "harvest",
+      "result": "holds",
+      "weakest": [
+        "crypto"
+      ]
+    },
+    {
+      "id": "eol",
+      "result": "holds",
+      "weakest": [
+        "lifecycle",
+        "tests"
+      ]
+    },
+    {
+      "id": "new-rule",
+      "result": "holds",
+      "weakest": [
+        "compliance",
+        "tests"
+      ]
+    },
+    {
+      "id": "expert-leaves",
+      "result": "holds",
+      "weakest": [
+        "people",
+        "tests"
+      ]
+    }
+  ],
+  "verdict": {
+    "decision": "keep",
+    "rule": 5,
+    "because": []
+  },
+  "next_actions": [
+    {
+      "check": "security",
+      "action": "Red-team it against the OWASP Top 10 for Agentic Applications once a year."
+    },
+    {
+      "check": "crypto",
+      "action": "Move long-lived secrets and data first, because of harvest now, decrypt later."
+    },
+    {
+      "check": "load",
+      "action": "Add per-agent budgets and back-pressure."
+    },
+    {
+      "check": "lifecycle",
+      "action": "Keep the bill of materials current and watch end-of-life dates in Upkeep."
+    },
+    {
+      "check": "compliance",
+      "action": "Add a human-review path for high-impact actions."
+    },
+    {
+      "check": "data",
+      "action": "Add freshness checks the agent can read."
+    },
+    {
+      "check": "tests",
+      "action": "Add evals for any change an AI makes."
+    },
+    {
+      "check": "observability",
+      "action": "Turn records into receipts: policy version, evidence, named owner."
+    },
+    {
+      "check": "people",
+      "action": "Give the team's assistants the same context pack."
+    }
+  ],
+  "resurvey_by": "2027-12-08"
+}

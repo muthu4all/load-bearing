@@ -1,0 +1,53 @@
+{
+  "spec": "load-bearing/verdict-card",
+  "version": "0.1",
+  "app": {
+    "id": "larkmere-order-service",
+    "name": "Storefront and order service",
+    "org": "Larkmere",
+    "stack": "Containers on a cloud platform, documented APIs, tracing",
+    "since": 2024
+  },
+  "surveyed_on": "2026-12-08",
+  "decision": "keep",
+  "line": "Ready for agents. Add it to Upkeep.",
+  "walls": {
+    "security": 3,
+    "crypto": 3,
+    "load": 3,
+    "lifecycle": 3,
+    "compliance": 3
+  },
+  "fit_out": {
+    "interfaces": 4,
+    "data": 3,
+    "tests": 3,
+    "observability": 3,
+    "people": 3
+  },
+  "stress": {
+    "holds": 7,
+    "strains": 0,
+    "fails": 0,
+    "failing": []
+  },
+  "top_actions": [
+    {
+      "check": "security",
+      "action": "Red-team it against the OWASP Top 10 for Agentic Applications once a year."
+    },
+    {
+      "check": "crypto",
+      "action": "Move long-lived secrets and data first, because of harvest now, decrypt later."
+    },
+    {
+      "check": "load",
+      "action": "Add per-agent budgets and back-pressure."
+    }
+  ],
+  "resurvey_by": "2027-12-08",
+  "signed_by": {
+    "role": "Lead surveyor"
+  },
+  "report_sha256": "5d2966b5c35ff3ba23807eff785fe8641de5199ade6281c8d619a27bfe6d095a"
+}

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Handover Pack · Load-Bearing</title>
+<meta name="description" content="How a development team or a vibe-coding team, and their AI coding tools, can safely maintain, debug and deploy an existing app: a shared brief (AGENTS.md drafted by lb-scan), eight guardrails, six runbooks and a ready check before AI tools get write access.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/load-bearing/handover/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="A new team, an old app, and AI tools nobody briefed.">
+<meta property="og:description" content="The Handover Pack: one shared brief, eight guardrails, six runbooks and a ready check, so people and AI tools can work on an existing app without breaking what holds it up.">
+<meta property="og:url" content="https://muthu4all.github.io/load-bearing/handover/">
+<meta property="og:image" content="https://muthu4all.github.io/load-bearing/assets/og/handover.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="A new team, an old app, and AI tools nobody briefed.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A new team, an old app, and AI tools nobody briefed.">
+<meta name="twitter:description" content="The Handover Pack: one shared brief, eight guardrails, six runbooks and a ready check, so people and AI tools can work on an existing app without breaking what holds it up.">
+<meta name="twitter:image" content="https://muthu4all.github.io/load-bearing/assets/og/handover.png">
+<meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12151B" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lb-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500..800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6" style="fill:var(--ink)"/><rect x="6" y="8" width="20" height="4" rx="1" style="fill:var(--acc)"/><rect x="8" y="12" width="4" height="13" style="fill:var(--paper)"/><rect x="20" y="12" width="4" height="13" style="fill:var(--paper)"/><rect x="14" y="12" width="4" height="13" style="fill:var(--paper)" opacity=".55"/></svg><span>Load-Bearing</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Overview</a></li>
+    <li><a class="link" href="../survey/">The Survey</a></li>
+    <li><a class="link" href="../spec/">Spec</a></li>
+    <li><a class="link" href="../explore/">Explore</a></li>
+    <li><a class="link" href="../walkthroughs/">Walkthroughs</a></li>
+    <li><a class="link" href="../handover/" aria-current="page">Handover</a></li>
+    <li><a class="link" href="../scanner/">Scanner</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/load-bearing" target="_blank" rel="noopener" title="Star load-bearing on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<section class="hero solo">
+  <div>
+    <div class="eyebrow">The Handover Pack · for teams and their AI tools</div>
+    <h1>A new team, an old app, and AI tools <span class="hl">nobody briefed</span></h1>
+    <p class="lede">When a development team or a vibe-coding team picks up an existing app with Claude Code, GitHub Copilot, Cursor, Codex or Gemini, the AI knows the language but not the app. It doesn't know which files hold secrets, which rules nobody may change, how a deploy happens or how to roll one back. The Handover Pack is the shared brief, the guardrails and the runbooks that let people and AI tools maintain, debug and deploy an existing app without breaking what holds it up.</p>
+    <div class="actions">
+      <a class="btn primary" href="#brief-h">Draft the brief with lb-scan</a>
+      <a class="btn" href="#ready-h">The ready check</a>
+      <a class="btn" href="../survey/">Survey the app first</a>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="scene-h">
+  <div class="head"><div class="eyebrow">The scene</div><h2 id="scene-h">Friday, 4:40 in the afternoon</h2></div>
+  <div class="scene">
+    <p>A contractor team in Toronto has just inherited a five-year-old booking API. Someone asks their AI assistant to fix the failing booking test before the weekend. To understand the configuration, it opens the committed <code>.env</code> file, so a partner's key is now in a chat log. It makes the test pass by changing the expected value. And because the runtime looked old, the same pull request moves it up four major versions.</p>
+    <p>Nothing malicious happened. Nobody told it the rules. <span class="illus">Illustrative</span></p>
+  </div>
+  <div class="prose">
+    <p>The Survey tells you whether the walls hold. The Handover Pack is about the people, and now the tools, who work inside them every day. It's the team layer of Load-Bearing, started early because teams are already pointing AI tools at old code.</p>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="parts-h">
+  <div class="head"><div class="eyebrow">What's in it</div><h2 id="parts-h">Four parts, one per question a new team asks</h2></div>
+  <div class="grid g4">
+    <article class="card"><h3>1 · The brief</h3><p><b>"What is this app, and what must I not touch?"</b> One <code>AGENTS.md</code> file that people and AI tools both read. <code>lb-scan</code> writes the first draft from the code; the owner finishes it.</p></article>
+    <article class="card"><h3>2 · Eight guardrails</h3><p><b>"What may the AI do on its own?"</b> Rules written into the brief and enforced in the repository settings, because a rule in a file is advice, not a lock.</p></article>
+    <article class="card"><h3>3 · Six runbooks</h3><p><b>"How do we debug, patch, upgrade, deploy, roll back and onboard?"</b> Each one is a prompt to start the AI tool and a checklist the person signs.</p></article>
+    <article class="card"><h3>4 · The ready check</h3><p><b>"Can the AI write code here yet?"</b> Six yes-or-no questions. Any no, and AI tools read and suggest but don't write.</p></article>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="brief-h">
+  <div class="head">
+    <div class="eyebrow">Part 1 · the brief</div>
+    <h2 id="brief-h">The scanner writes the first draft</h2>
+    <p>Run <code>lb-scan</code> with <code>--context</code> and it turns what it found into a draft <code>AGENTS.md</code>. Facts come from the code: the stack and its support dates, the build and test commands in the repository's own files, where the API, logging and cryptography live, and the weak spots. The ground rules follow the findings. Everything the code can't show is left as TODO for a person.</p>
+  </div>
+  <pre><code>python lb_scan.py path/to/your-app --context AGENTS.md</code></pre>
+  <h3 style="margin:26px 0 12px">The draft it writes <span class="illus">Fictional test app</span></h3>
+  <pre style="max-height:620px;overflow:auto"><code># AGENTS.md: booking-api
+
+&gt; Draft written by lb-scan 0.2.0 on 2026-12-11. A person must check every line and fill in each TODO before an AI tool works from this file. Facts below come from the code; anything the code can't show is marked TODO. Secret values are never copied here.
+
+## What this app is
+
+- TODO: what it does, in two sentences, and who depends on it.
+- TODO: what goes wrong for a customer or the business if it breaks.
+- TODO: the business rules nobody may change without the owner's sign-off.
+- Start from `README.md`.
+
+## Stack and support
+
+- Node.js 16 has been out of support since 2023-09-11 (`.nvmrc:1`)
+- Express 4 is supported (`package.json:14`)
+
+## Build, run and test
+
+| Step | Command | Found in |
+|---|---|---|
+| Install | `npm install` | package.json |
+| Test | `npm test` | package.json scripts.test |
+| Run | `npm run start` | package.json scripts.start |
+| Build image | `docker build .` | Dockerfile |
+
+Commands are read from the repository's own files. TODO: run each once and correct it.
+
+- Tests: 1 test file for 3 source files (Jest, Supertest).
+- Pipeline: none found. TODO: where builds and tests run, if anywhere.
+- TODO: environments (dev, test, production), how a deploy happens and how to roll one back.
+
+## Where things are
+
+- HTTP routes in 1 file(s): `src/app.js:21`
+- Cryptography (RSA or elliptic curve): `src/app.js`
+- Logging libraries: winston; structured: winston: `package.json`
+- Request or correlation ID handling found: `src/app.js:16`
+- TODO: anything generated, vendored or copied in that must never be edited by hand.
+
+## Ground rules for AI tools in this repository
+
+1. Never open, print, copy or move secrets. These files hold secrets and must not be read by an AI tool: `.env`. Removing and rotating them is a job for a person.
+2. Before you change behavior, run the tests, and add one that records what the code does today if none covers it.
+3. Keep each change small, one purpose per pull request. Never push to the main branch; a person reviews and merges.
+4. Never deploy, change production settings or run migrations against a shared database. A person does that.
+5. Don't upgrade the runtime or framework inside another change. That upgrade (Node.js 16 has been out of support since 2023-09-11) is planned work of its own.
+6. Don't add or change cryptography. Ask a person who owns it.
+7. Don't add a dependency without saying why in the pull request.
+8. When you're unsure, stop and ask. Write down what you found in the pull request.
+
+## Known weak spots
+
+From the scan. Handle these areas with extra care, and don't fix them as a side effect of other work.
+
+- [high] Node.js 16 has been out of support since 2023-09-11 (`.nvmrc:1`)
+- [high] A .env file is committed to the repository (`.env`)
+- [high] Hard-coded credential in config (PARTNER_API_KEY) (`.env:3`)
+- [medium] RSA or elliptic-curve cryptography in 1 file(s): quantum-vulnerable (`src/app.js:29`)
+- [medium] No CI configuration found
+- [medium] No distributed tracing found
+- [medium] HTTP routes but no API description
+
+## Who to ask
+
+- TODO: the person who knows this app best, and a second person.
+- TODO: who approves changes to money, personal data or security.
+
+## Pointing other AI tools here
+
+AGENTS.md is an open format that many AI coding tools read. If a tool on your team looks for its own file, keep this one as the single source and point to it: for example a `CLAUDE.md` holding the line `@AGENTS.md`, or Gemini CLI's context file name set to `AGENTS.md`. Check each tool's documentation.
+</code></pre>
+  <div class="grid g3" style="margin-top:18px">
+    <article class="card"><h3>Secret values never leave</h3><p>The draft names the files that hold secrets and fences them off. It never copies a value, and the scanner's tests check that no planted secret appears in any output.</p></article>
+    <article class="card"><h3>One file, many tools</h3><p><code>AGENTS.md</code> is an open format that many AI coding tools read. If one of yours looks for its own file, point it here, for example a <code>CLAUDE.md</code> holding the line <code>@AGENTS.md</code>, so there's one brief, not five.</p></article>
+    <article class="card"><h3>A draft with TODOs isn't ready</h3><p>The owner fills in what the app is for, the rules nobody may change, environments, deploys, rollbacks and who to ask. Then the brief is reviewed at every re-survey.</p></article>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="rules-h">
+  <div class="head">
+    <div class="eyebrow">Part 2 · guardrails</div>
+    <h2 id="rules-h">Eight rules, each with a lock behind it</h2>
+    <p>Each rule goes in the brief so the AI tool knows it, and in the repository or platform settings so it holds even when the tool forgets.</p>
+  </div>
+  <ol class="steps">
+    <li><div><b>Secrets stay out of context</b><span>AI tools never open, print or copy secrets. Lock: secret scanning on every push, secrets in a vault, and the files that held them removed from history.</span></div></li>
+    <li><div><b>Pin behavior before changing it</b><span>Before any change to behavior, add a test that records what the code does today: a characterization test, in Michael Feathers' term. Lock: the pipeline runs the tests on every pull request.</span></div></li>
+    <li><div><b>Small changes, and a person merges</b><span>One purpose per pull request. AI tools never push to the main branch. Lock: branch protection with a required human review.</span></div></li>
+    <li><div><b>No deploys by AI tools</b><span>AI tools prepare release notes and checklists; a person deploys, changes production settings and runs migrations. Lock: deploy credentials the AI tool's identity doesn't have.</span></div></li>
+    <li><div><b>Upgrades are their own work</b><span>A runtime or framework upgrade never rides along inside another change. Lock: dependency files need the owner's review.</span></div></li>
+    <li><div><b>Cryptography in one place</b><span>New code calls one crypto module, never a library directly, so the post-quantum move is one change, not a hunt. Lock: a code-owner rule on that module.</span></div></li>
+    <li><div><b>Every AI change leaves a trail</b><span>The pull request says which tool made the change, what it was asked and what it ran. Lock: a pull request template that asks.</span></div></li>
+    <li><div><b>When unsure, stop and ask</b><span>An AI tool that can't find the answer in the brief or the code asks a person, and the answer goes back into the brief.</span></div></li>
+  </ol>
+</section>
+
+<section class="block" aria-labelledby="run-h">
+  <div class="head">
+    <div class="eyebrow">Part 3 · runbooks</div>
+    <h2 id="run-h">Six jobs, each a prompt and a checklist</h2>
+    <p>The prompt starts the AI tool on the right foot, whichever tool your team uses. The checklist is what the person signs before the work counts as done.</p>
+  </div>
+  <div class="scroll-x"><table style="min-width:900px"><thead><tr><th>Job</th><th>Prompt to start with</th><th>The person checks</th></tr></thead><tbody>
+    <tr><td><b>Debug a failure</b></td><td>"Read AGENTS.md. Reproduce the failure in a test first. Don't change any code until that test fails for the right reason."</td><td>The new test reproduces the failure. The cause is written in the pull request.</td></tr>
+    <tr><td><b>Patch a bug</b></td><td>"Make the smallest change that makes the failing test pass. Run the whole suite. Touch no files outside this fix."</td><td>All tests pass. No unrelated files changed. The reviewer understands every line.</td></tr>
+    <tr><td><b>Upgrade a dependency</b></td><td>"Upgrade only X from version A to B. Record today's behavior first, upgrade, then compare and list every difference."</td><td>Release notes read. Behavior compared before and after. The rollback is known.</td></tr>
+    <tr><td><b>Deploy</b></td><td>"Draft the release notes and the deploy checklist from the pull requests merged since the last release. Don't run anything."</td><td>A person runs the deploy and watches the traces for the first hour.</td></tr>
+    <tr><td><b>Roll back</b></td><td>"List what changed since the last good release and the exact steps to roll back. Don't run them."</td><td>The rollback was rehearsed in a test environment this quarter.</td></tr>
+    <tr><td><b>Onboard a person</b></td><td>"Explain this app to a new engineer from AGENTS.md and the code: the main flows, where requests enter, what never to touch. Cite the files."</td><td>The owner corrects the explanation, and the corrections go back into AGENTS.md.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="block" aria-labelledby="ready-h">
+  <div class="head">
+    <div class="eyebrow">Part 4 · the ready check</div>
+    <h2 id="ready-h">Before an AI tool gets write access</h2>
+    <p>Six questions. Each one maps to a Survey check, so a survey answers most of them already.</p>
+  </div>
+  <div class="scroll-x"><table style="min-width:760px"><thead><tr><th>Question</th><th>Survey check</th><th>Yes means</th></tr></thead><tbody>
+    <tr><td><b>Has the owner reviewed AGENTS.md in the last 90 days?</b></td><td>People</td><td>No open TODOs, a named owner and a second person</td></tr>
+    <tr><td><b>Is the repository free of committed secrets?</b></td><td>Security</td><td>The scanner finds none, and secrets live in a vault</td></tr>
+    <tr><td><b>Do tests run on every change?</b></td><td>Tests</td><td>Tests score 2 or more, with a pipeline running them</td></tr>
+    <tr><td><b>Is the main branch protected?</b></td><td>Security</td><td>A human review is required to merge</td></tr>
+    <tr><td><b>Does the AI tool have its own identity?</b></td><td>Security</td><td>Its own token, scoped to this repository, with no deploy rights</td></tr>
+    <tr><td><b>Could you trace what a change did after it shipped?</b></td><td>Traces</td><td>Logs with request IDs at least, so a bad change shows up within the hour</td></tr>
+  </tbody></table></div>
+  <p class="note" style="margin-top:16px"><b>Any no:</b> AI tools read, explain and suggest, and a person types the change. That's still most of the value: onboarding, debugging and reviews get faster on day one.</p>
+</section>
+
+<section class="block" aria-labelledby="teams-h">
+  <div class="head"><div class="eyebrow">Two kinds of team</div><h2 id="teams-h">Same rules, different defaults</h2></div>
+  <div class="grid g2">
+    <article class="card"><h3>An engineering team</h3><p>People who read and write the code, now with AI tools beside them. The brief and the guardrails let them hand routine work to the tools: tests, small fixes, upgrades, explanations. The runbooks keep the person in charge of merges, deploys and rollbacks.</p></article>
+    <article class="card"><h3>A vibe-coding team</h3><p>People who build mostly by prompting, often product or operations people. They get the same brief, with tighter defaults: changes go to a preview branch or sandbox, an engineer reviews every merge that touches the existing app, and the runbooks run in suggest mode until the ready check is all yes.</p></article>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="hard-h">
+  <div class="head"><div class="eyebrow">Honest limits</div><h2 id="hard-h">What could go wrong</h2></div>
+  <ul class="hard">
+    <li><b>The brief goes stale.</b>An AGENTS.md written once and never read again is worse than none, because the tools trust it. Re-run the scanner at every re-survey and give the brief an owner.</li>
+    <li><b>Tools read files differently.</b>Many AI coding tools read AGENTS.md, but not all of them in the same way. Check each tool your team uses, and point the others to the one brief.</li>
+    <li><b>A rule in a file isn't a lock.</b>An AI tool can ignore or misread a rule. That's why each guardrail has a lock in the repository or platform settings.</li>
+    <li><b>Characterization tests pin bugs too.</b>They record what the code does, right or wrong. That's the point: when a test changes, someone decided to change the behavior.</li>
+  </ul>
+</section>
+
+<section class="block" aria-labelledby="src-h">
+  <div class="head"><div class="eyebrow">Sources</div><h2 id="src-h">Where the ideas come from</h2></div>
+  <ul class="src">
+    <li>Michael Feathers, <i>Working Effectively with Legacy Code</i> (2004): characterization tests that pin today's behavior before a change.</li>
+    <li><a href="https://agents.md/" target="_blank" rel="noopener">AGENTS.md</a>: an open format for briefing AI coding agents, read by many tools.</li>
+    <li><a href="https://genai.owasp.org/" target="_blank" rel="noopener">OWASP GenAI Security Project</a>: the Top 10 for Agentic Applications (December 2025), on goal hijack, tool misuse and identity abuse.</li>
+    <li>Load-Bearing's own <a href="../survey/">Survey</a> and <a href="../scanner/">scanner</a>: the ready check reuses their checks and findings.</li>
+  </ul>
+</section>
+<aside class="wwm" aria-label="Work with me"><p><strong>Want your estate surveyed before agents arrive?</strong> I help teams run the Survey, retrofit the walls and hand the app over to people and AI tools safely.</p><a class="btn primary" href="../work-with-me/">Work with me &#8594;</a></aside>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Load-Bearing is an open framework by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code, scanner and schemas: MIT · <a href="https://github.com/muthu4all/load-bearing" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a>, <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a>, <a href="https://muthu4all.github.io/proof-before-price/">Proof Before Price</a> and <a href="https://muthu4all.github.io/agent-motifs/">Agent Motifs</a>. Every company and number in the examples is illustrative.</div>
+</footer>
+</div>
+</body>
+</html>

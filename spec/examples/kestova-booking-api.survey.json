@@ -1,0 +1,204 @@
+{
+  "spec": "load-bearing/survey-report",
+  "version": "0.1",
+  "app": {
+    "id": "kestova-booking-api",
+    "name": "Shipment booking API",
+    "org": "Kestova Group",
+    "industry": "Logistics",
+    "stack": "Node.js 16 and Express, PostgreSQL",
+    "since": 2021,
+    "owner": "Head of Digital Freight"
+  },
+  "surveyed_on": "2026-12-08",
+  "surveyors": [
+    {
+      "role": "Lead surveyor"
+    },
+    {
+      "role": "App owner"
+    },
+    {
+      "role": "Platform engineer"
+    }
+  ],
+  "scope": "Partner agents book, change and cancel shipments; Kestova's own agents quote prices.",
+  "checks": {
+    "security": {
+      "score": 1,
+      "evidence": [
+        "lb-scan: 3 partner API keys committed to the repository",
+        "One static API key per partner, not per agent; rotating one breaks that partner"
+      ],
+      "source": "person"
+    },
+    "crypto": {
+      "score": 2,
+      "evidence": [
+        "RSA-2048 JWT signing and ECDHE TLS; no retired algorithms"
+      ],
+      "source": "person"
+    },
+    "load": {
+      "score": 2,
+      "evidence": [
+        "Rate limits per partner; booking writes not idempotent (a retry books twice)"
+      ],
+      "source": "person"
+    },
+    "lifecycle": {
+      "score": 1,
+      "evidence": [
+        "lb-scan: Node.js 16, out of support since 2023-09-11; Node.js 24 (supported to April 2028) is the target"
+      ],
+      "source": "person"
+    },
+    "compliance": {
+      "score": 2,
+      "evidence": [
+        "Rules mapped: data protection, customs data retention; evidence by hand"
+      ],
+      "source": "person"
+    },
+    "interfaces": {
+      "score": 3,
+      "evidence": [
+        "OpenAPI 3 description for 41 endpoints, kept in the partner-portal repository"
+      ],
+      "source": "person"
+    },
+    "data": {
+      "score": 3,
+      "evidence": [
+        "Booking data contract with the warehouse system; personal data tagged and masked"
+      ],
+      "source": "person"
+    },
+    "tests": {
+      "score": 2,
+      "evidence": [
+        "Unit tests on pricing; no end-to-end tests; the shared platform pipeline runs them on merge only"
+      ],
+      "source": "person"
+    },
+    "observability": {
+      "score": 2,
+      "evidence": [
+        "Request IDs and caller IDs logged; no tracing across the warehouse system"
+      ],
+      "source": "person"
+    },
+    "people": {
+      "score": 3,
+      "evidence": [
+        "Team of five owns it; architecture notes updated 2026-09",
+        "Named owner: Head of Digital Freight"
+      ],
+      "source": "person"
+    }
+  },
+  "stress_tests": [
+    {
+      "id": "traffic",
+      "result": "strains",
+      "weakest": [
+        "load",
+        "observability"
+      ]
+    },
+    {
+      "id": "injection",
+      "result": "fails",
+      "weakest": [
+        "security"
+      ]
+    },
+    {
+      "id": "stolen-key",
+      "result": "fails",
+      "weakest": [
+        "security"
+      ]
+    },
+    {
+      "id": "harvest",
+      "result": "strains",
+      "weakest": [
+        "crypto"
+      ]
+    },
+    {
+      "id": "eol",
+      "result": "fails",
+      "weakest": [
+        "lifecycle"
+      ]
+    },
+    {
+      "id": "new-rule",
+      "result": "strains",
+      "weakest": [
+        "compliance",
+        "tests"
+      ]
+    },
+    {
+      "id": "expert-leaves",
+      "result": "strains",
+      "weakest": [
+        "tests"
+      ]
+    }
+  ],
+  "verdict": {
+    "decision": "upgrade",
+    "rule": 2,
+    "because": [
+      "security",
+      "lifecycle"
+    ]
+  },
+  "next_actions": [
+    {
+      "check": "security",
+      "action": "Move secrets to a vault, rotate them, and give every agent its own identity."
+    },
+    {
+      "check": "lifecycle",
+      "action": "Upgrade the runtime and framework first, then survey again."
+    },
+    {
+      "check": "crypto",
+      "action": "Prove you can swap algorithms: change one in a test environment."
+    },
+    {
+      "check": "load",
+      "action": "Make every write idempotent and load-test at 100 times."
+    },
+    {
+      "check": "compliance",
+      "action": "Close the gaps and produce the evidence from logs."
+    },
+    {
+      "check": "tests",
+      "action": "Add characterization tests on the paths agents will use, and run them on every change."
+    },
+    {
+      "check": "observability",
+      "action": "Add distributed tracing (OpenTelemetry) along the agent's path."
+    },
+    {
+      "check": "interfaces",
+      "action": "Expose them as agent tools with scopes and dry-run modes."
+    },
+    {
+      "check": "data",
+      "action": "Add freshness checks the agent can read."
+    },
+    {
+      "check": "people",
+      "action": "Give the team's assistants the same context pack."
+    }
+  ],
+  "resurvey_by": "2027-03-08"
+}

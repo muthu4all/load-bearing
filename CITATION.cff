@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use or refer to this framework, please cite it as below."
+title: "Load-Bearing: a framework for fitting existing applications to AI agents"
+version: "0.1"
+date-released: 2026-12-08
+authors:
+  - family-names: Subramanian
+    given-names: Muthukumar
+url: "https://muthu4all.github.io/load-bearing/"
+repository-code: "https://github.com/muthu4all/load-bearing"
+license: CC-BY-4.0
+keywords:
+  - AI agents
+  - agentic AI
+  - legacy modernization
+  - application assessment
+  - post-quantum cryptography
+  - technical debt

@@ -1,0 +1,205 @@
+{
+  "spec": "load-bearing/survey-report",
+  "version": "0.1",
+  "app": {
+    "id": "velmora-benefits-portal",
+    "name": "Benefits portal",
+    "org": "Velmora Public Services",
+    "industry": "Public services",
+    "stack": "Java 8 and Apache Struts 1, one application server",
+    "since": 2012,
+    "owner": "Director of Digital Services"
+  },
+  "surveyed_on": "2026-12-08",
+  "surveyors": [
+    {
+      "role": "Lead surveyor"
+    },
+    {
+      "role": "App owner"
+    },
+    {
+      "role": "Security architect"
+    }
+  ],
+  "scope": "Agents would answer citizens' questions about claim status and pre-fill renewal forms.",
+  "checks": {
+    "security": {
+      "score": 1,
+      "evidence": [
+        "One shared database account in a properties file"
+      ],
+      "source": "person"
+    },
+    "crypto": {
+      "score": 1,
+      "evidence": [
+        "Passwords hashed with unsalted MD5",
+        "TLS 1.0 still enabled on the internal link"
+      ],
+      "source": "person"
+    },
+    "load": {
+      "score": 1,
+      "evidence": [
+        "One application server; sessions held in memory; slowdowns at month-end peaks"
+      ],
+      "source": "person"
+    },
+    "lifecycle": {
+      "score": 0,
+      "evidence": [
+        "Apache Struts 1, end of life since 2013",
+        "Java 8 on an unsupported application server release"
+      ],
+      "source": "person"
+    },
+    "compliance": {
+      "score": 2,
+      "evidence": [
+        "Rules mapped in 2025: data protection and the public-sector appeals duty; gaps listed"
+      ],
+      "source": "person"
+    },
+    "interfaces": {
+      "score": 1,
+      "evidence": [
+        "Web forms only; a read replica of the database exists"
+      ],
+      "source": "person"
+    },
+    "data": {
+      "score": 2,
+      "evidence": [
+        "Data owner named; claim status 3 days stale on average"
+      ],
+      "source": "person"
+    },
+    "tests": {
+      "score": 1,
+      "evidence": [
+        "No tests; web traffic can be recorded at the load balancer"
+      ],
+      "source": "person"
+    },
+    "observability": {
+      "score": 1,
+      "evidence": [
+        "Access logs without user identity"
+      ],
+      "source": "person"
+    },
+    "people": {
+      "score": 1,
+      "evidence": [
+        "One contractor maintains it two days a month"
+      ],
+      "source": "person"
+    }
+  },
+  "stress_tests": [
+    {
+      "id": "traffic",
+      "result": "fails",
+      "weakest": [
+        "load",
+        "interfaces",
+        "observability"
+      ]
+    },
+    {
+      "id": "injection",
+      "result": "fails",
+      "weakest": [
+        "security"
+      ]
+    },
+    {
+      "id": "stolen-key",
+      "result": "fails",
+      "weakest": [
+        "security",
+        "observability"
+      ]
+    },
+    {
+      "id": "harvest",
+      "result": "fails",
+      "weakest": [
+        "crypto"
+      ]
+    },
+    {
+      "id": "eol",
+      "result": "fails",
+      "weakest": [
+        "lifecycle"
+      ]
+    },
+    {
+      "id": "new-rule",
+      "result": "fails",
+      "weakest": [
+        "tests"
+      ]
+    },
+    {
+      "id": "expert-leaves",
+      "result": "fails",
+      "weakest": [
+        "people",
+        "tests"
+      ]
+    }
+  ],
+  "verdict": {
+    "decision": "replace",
+    "rule": 1,
+    "because": [
+      "lifecycle"
+    ]
+  },
+  "next_actions": [
+    {
+      "check": "lifecycle",
+      "action": "Replace or re-platform. Patching can't keep up."
+    },
+    {
+      "check": "security",
+      "action": "Move secrets to a vault, rotate them, and give every agent its own identity."
+    },
+    {
+      "check": "crypto",
+      "action": "Build a cryptography inventory and fix the weak spots before anything else."
+    },
+    {
+      "check": "load",
+      "action": "Add rate limits and idempotency keys before any agent calls it."
+    },
+    {
+      "check": "interfaces",
+      "action": "Wrap it: build read-only adapters first (Retrofit)."
+    },
+    {
+      "check": "tests",
+      "action": "Pin today's behavior with characterization tests built from recorded traffic."
+    },
+    {
+      "check": "observability",
+      "action": "Log the caller's identity and a request ID on every call."
+    },
+    {
+      "check": "people",
+      "action": "Pair them with a second person now and write down what they know."
+    },
+    {
+      "check": "compliance",
+      "action": "Close the gaps and produce the evidence from logs."
+    },
+    {
+      "check": "data",
+      "action": "Tag personal and sensitive data and mask it for agents."
+    }
+  ],
+  "resurvey_by": null
+}

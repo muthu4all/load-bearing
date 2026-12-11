@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://muthu4all.github.io/load-bearing/spec/schemas/survey-report.schema.json",
+  "title": "Load-Bearing survey report",
+  "description": "The full record of one Survey of one application: ten checks scored 0-4 with evidence, seven stress tests, the computed verdict, any override with its reason, the next actions and the re-survey date.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec", "version", "app", "surveyed_on", "surveyors", "scope", "checks", "stress_tests", "verdict", "next_actions", "resurvey_by"],
+  "properties": {
+    "spec": {"const": "load-bearing/survey-report", "description": "Identifies the document type."},
+    "version": {"const": "0.1", "description": "Spec version this document follows."},
+    "app": {"$ref": "#/$defs/app"},
+    "surveyed_on": {"type": "string", "format": "date", "description": "When the survey was finished."},
+    "surveyors": {
+      "type": "array", "minItems": 1, "description": "Who surveyed. At least one person; a scanner alone can't sign a survey.",
+      "items": {"type": "object", "additionalProperties": false, "required": ["role"],
+        "properties": {"role": {"type": "string", "minLength": 1, "description": "e.g. Lead surveyor, App owner, Security, Forward deployed engineer."},
+                       "name": {"type": "string", "description": "Optional; leave out in shared examples."}}}
+    },
+    "scope": {"type": "string", "minLength": 1, "description": "What agents are expected to do with this app, e.g. read balances and draft holds for a person to approve."},
+    "scan_refs": {"type": "array", "items": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "uniqueItems": true, "description": "SHA-256 of any scan-result files used as evidence."},
+    "checks": {
+      "type": "object", "additionalProperties": false, "description": "All ten checks. Walls: security, crypto, load, lifecycle, compliance. Fit-out: interfaces, data, tests, observability, people.",
+      "required": ["security", "crypto", "load", "lifecycle", "compliance", "interfaces", "data", "tests", "observability", "people"],
+      "properties": {
+        "security": {"$ref": "#/$defs/check"}, "crypto": {"$ref": "#/$defs/check"}, "load": {"$ref": "#/$defs/check"},
+        "lifecycle": {"$ref": "#/$defs/check"}, "compliance": {"$ref": "#/$defs/check"}, "interfaces": {"$ref": "#/$defs/check"},
+        "data": {"$ref": "#/$defs/check"}, "tests": {"$ref": "#/$defs/check"}, "observability": {"$ref": "#/$defs/check"},
+        "people": {"$ref": "#/$defs/check"}
+      }
+    },
+    "stress_tests": {
+      "type": "array", "minItems": 7, "maxItems": 7, "description": "The seven stress tests, each computed from the scores of the checks it leans on.",
+      "items": {"type": "object", "additionalProperties": false, "required": ["id", "result", "weakest"],
+        "properties": {
+          "id": {"enum": ["traffic", "injection", "stolen-key", "harvest", "eol", "new-rule", "expert-leaves"]},
+          "result": {"enum": ["holds", "strains", "fails"], "description": "fails if a linked check scores 1 or less, strains if 2, holds otherwise."},
+          "weakest": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/check_id"}, "description": "The linked checks with the lowest score."},
+          "notes": {"type": "string"}}}
+    },
+    "verdict": {
+      "type": "object", "additionalProperties": false, "required": ["decision", "rule", "because"],
+      "description": "Computed from the scores by the five verdict rules, never typed in.",
+      "properties": {
+        "decision": {"$ref": "#/$defs/decision"},
+        "rule": {"type": "integer", "minimum": 1, "maximum": 5, "description": "Which rule fired: 1 a wall at 0, 2 a wall at 1, 3 tests and people both 0, 4 any check below 3, 5 all at 3 or more."},
+        "because": {"type": "array", "items": {"$ref": "#/$defs/check_id"}, "uniqueItems": true, "description": "The checks that made the rule fire."}
+      }
+    },
+    "override": {
+      "type": "object", "additionalProperties": false, "required": ["decision", "reason", "by", "on"],
+      "description": "Only when a person decides differently from the computed verdict. The computed verdict stays in the report.",
+      "properties": {
+        "decision": {"$ref": "#/$defs/decision"},
+        "reason": {"type": "string", "minLength": 20, "description": "Why, in a sentence or more."},
+        "by": {"type": "string", "minLength": 1, "description": "The role that owns the decision."},
+        "on": {"type": "string", "format": "date"}
+      }
+    },
+    "next_actions": {
+      "type": "array", "minItems": 0, "description": "What to do next, weakest checks first.",
+      "items": {"type": "object", "additionalProperties": false, "required": ["check", "action"],
+        "properties": {"check": {"$ref": "#/$defs/check_id"}, "action": {"type": "string", "minLength": 1},
+                       "owner": {"type": "string"}, "due": {"type": "string", "format": "date"}}}
+    },
+    "resurvey_by": {"type": ["string", "null"], "format": "date", "description": "12 months after a keep, 6 after a wrap, 3 after an upgrade; null for replace."}
+  },
+  "$defs": {
+    "check_id": {"enum": ["security", "crypto", "load", "lifecycle", "compliance", "interfaces", "data", "tests", "observability", "people"]},
+    "decision": {"enum": ["keep", "wrap", "upgrade", "replace"]},
+    "app": {
+      "type": "object", "additionalProperties": false, "required": ["id", "name", "org", "stack", "since"],
+      "description": "The application surveyed.",
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9-]+$", "description": "Stable id, lowercase with hyphens."},
+        "name": {"type": "string", "minLength": 1}, "org": {"type": "string", "minLength": 1},
+        "industry": {"type": "string"}, "stack": {"type": "string", "minLength": 1, "description": "Runtime, framework and platform in a few words."},
+        "since": {"type": "integer", "minimum": 1950, "maximum": 2100, "description": "Year it first went live."},
+        "owner": {"type": "string", "description": "The role that owns the app."}
+      }
+    },
+    "check": {
+      "type": "object", "additionalProperties": false, "required": ["score", "evidence", "source"],
+      "properties": {
+        "score": {"type": "integer", "minimum": 0, "maximum": 4, "description": "0 fails, no path · 1 fails, known path · 2 holds today, not for agents · 3 ready, with care · 4 strong, with evidence."},
+        "evidence": {"type": "array", "items": {"type": "string", "minLength": 1}, "description": "What the score rests on: documents, test reports, scan findings, interviews."},
+        "source": {"enum": ["person", "scanner", "both"], "description": "Who supplied the score. A scanner never supplies a 4."},
+        "notes": {"type": "string"}
+      },
+      "allOf": [
+        {"if": {"properties": {"score": {"minimum": 3}}}, "then": {"properties": {"evidence": {"minItems": 1}}}},
+        {"if": {"properties": {"score": {"const": 4}}}, "then": {"properties": {"source": {"enum": ["person", "both"]}}}}
+      ]
+    }
+  }
+}

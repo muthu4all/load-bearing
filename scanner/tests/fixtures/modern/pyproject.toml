@@ -1,0 +1,16 @@
+[project]
+name = "order-service"
+version = "1.8.0"
+requires-python = ">=3.14"
+dependencies = [
+  "fastapi>=0.120",
+  "uvicorn>=0.38",
+  "structlog>=25.1",
+  "opentelemetry-sdk>=1.38",
+  "opentelemetry-instrumentation-fastapi>=0.59b0",
+  "boto3>=1.40",
+  "liboqs-python>=0.14",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.4", "httpx>=0.28"]

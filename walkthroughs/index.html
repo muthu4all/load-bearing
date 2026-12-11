@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Walkthroughs · Load-Bearing</title>
+<meta name="description" content="Four surveys of four fictional apps, one per verdict: a 1991 mainframe ledger (wrap), a 2012 benefits portal (replace), a 2021 booking API (upgrade) and a 2024 order service (keep). Every company and number is illustrative.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/load-bearing/walkthroughs/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Four apps. Four verdicts.">
+<meta property="og:description" content="A mainframe ledger, a benefits portal, a booking API and an order service, each surveyed with the same ten checks and seven stress tests.">
+<meta property="og:url" content="https://muthu4all.github.io/load-bearing/walkthroughs/">
+<meta property="og:image" content="https://muthu4all.github.io/load-bearing/assets/og/walkthroughs.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Four apps. Four verdicts.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Four apps. Four verdicts.">
+<meta name="twitter:description" content="A mainframe ledger, a benefits portal, a booking API and an order service, each surveyed with the same ten checks and seven stress tests.">
+<meta name="twitter:image" content="https://muthu4all.github.io/load-bearing/assets/og/walkthroughs.png">
+<meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12151B" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('lb-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500..800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6" style="fill:var(--ink)"/><rect x="6" y="8" width="20" height="4" rx="1" style="fill:var(--acc)"/><rect x="8" y="12" width="4" height="13" style="fill:var(--paper)"/><rect x="20" y="12" width="4" height="13" style="fill:var(--paper)"/><rect x="14" y="12" width="4" height="13" style="fill:var(--paper)" opacity=".55"/></svg><span>Load-Bearing</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Overview</a></li>
+    <li><a class="link" href="../survey/">The Survey</a></li>
+    <li><a class="link" href="../spec/">Spec</a></li>
+    <li><a class="link" href="../explore/">Explore</a></li>
+    <li><a class="link" href="../walkthroughs/" aria-current="page">Walkthroughs</a></li>
+    <li><a class="link" href="../handover/">Handover</a></li>
+    <li><a class="link" href="../scanner/">Scanner</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/load-bearing" target="_blank" rel="noopener" title="Star load-bearing on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to the dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main id="main">
+<section class="hero solo">
+  <div>
+    <div class="eyebrow">Walkthroughs · one per verdict</div>
+    <h1>Four apps. <span class="hl">Four verdicts.</span></h1>
+    <p class="lede">The same ten checks and seven stress tests, run on four very different apps: a 1991 mainframe ledger, a 2012 benefits portal, a 2021 booking API and a 2024 order service. Each walkthrough shows the scene that started the survey, the evidence behind every score, the stress tests that failed, the verdict card, and what happens next. <span class="illus">Every company and number is illustrative</span></p>
+  </div>
+</section>
+<section class="block" style="padding-top:8px" aria-label="Walkthroughs">
+  <div class="grid g2 fit walk-cards"><a class="card walk-card v-wrap" href="../walkthroughs/corvalle/"><div class="eyebrow">Banking</div><h3>Corvalle Bank Group</h3><p class="ind-job">Deposit ledger · COBOL and CICS on a mainframe, batch overnight, since 1991</p><p>Thirty-five years old and the strongest walls in this set. Agents can only reach it through green screens, and one engineer knows the overnight batch. Verdict: wrap, not replace.</p><span class="vtag v-wrap">Wrap</span><span class="go">Read the survey &#8594;</span></a>
+<a class="card walk-card v-replace" href="../walkthroughs/velmora/"><div class="eyebrow">Public services</div><h3>Velmora Public Services</h3><p class="ind-job">Benefits portal · Java 8 and Apache Struts 1, one application server, since 2012</p><p>Citizens apply for benefits through it. Its framework reached end of life in 2013, so the next flaw found in it stays open. All seven stress tests fail. Verdict: replace, and keep agents away meanwhile.</p><span class="vtag v-replace">Replace</span><span class="go">Read the survey &#8594;</span></a>
+<a class="card walk-card v-upgrade" href="../walkthroughs/kestova/"><div class="eyebrow">Logistics</div><h3>Kestova Group</h3><p class="ind-job">Shipment booking API · Node.js 16 and Express, PostgreSQL, since 2021</p><p>Five years old, documented APIs, a team that owns it, and still an upgrade: the runtime has had no security fixes since 2023 and partner keys sit in the repository.</p><span class="vtag v-upgrade">Upgrade</span><span class="go">Read the survey &#8594;</span></a>
+<a class="card walk-card v-keep" href="../walkthroughs/larkmere/"><div class="eyebrow">Retail</div><h3>Larkmere</h3><p class="ind-job">Storefront and order service · Containers on a cloud platform, documented APIs, tracing, since 2024</p><p>Built in 2024 with agents in mind, and every check at 3 or more. Keep isn't a trophy, though: it's the start of Upkeep, and the list of what will decay first.</p><span class="vtag v-keep">Keep</span><span class="go">Read the survey &#8594;</span></a></div>
+</section>
+<section class="block" aria-labelledby="pattern-h">
+  <div class="head"><div class="eyebrow">What the four show together</div><h2 id="pattern-h">Age doesn't decide the verdict. Walls do.</h2></div>
+  <div class="grid g3">
+    <article class="card"><h3>The oldest app has the strongest walls</h3><p>Corvalle's 1991 ledger beats a five-year-old API on security, load and end of life. It gets wrap, not replace, because what it lacks a sidecar can add.</p></article>
+    <article class="card"><h3>A young app can still need an upgrade</h3><p>Kestova's 2021 API has documented endpoints and a team that owns it, and it still fails on two walls nobody looked at: the runtime and the keys.</p></article>
+    <article class="card"><h3>Keep is a starting line</h3><p>Larkmere passes everything and still has next steps. A keep without an Upkeep date is how a 3 becomes a 2 without anyone noticing.</p></article>
+  </div>
+  <div class="actions"><a class="btn primary" href="../explore/">Survey your own app</a><a class="btn" href="../survey/">Read the Survey</a></div>
+</section>
+<aside class="wwm" aria-label="Work with me"><p><strong>Want your estate surveyed before agents arrive?</strong> I help teams run the Survey, retrofit the walls and hand the app over to people and AI tools safely.</p><a class="btn primary" href="../work-with-me/">Work with me &#8594;</a></aside>
+</main>
+
+<footer class="site">
+  <div class="sig"><b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Load-Bearing is an open framework by Muthukumar Subramanian. Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code, scanner and schemas: MIT · <a href="https://github.com/muthu4all/load-bearing" target="_blank" rel="noopener">Source on GitHub</a></div>
+  <div>Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a>, <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a>, <a href="https://muthu4all.github.io/proof-before-price/">Proof Before Price</a> and <a href="https://muthu4all.github.io/agent-motifs/">Agent Motifs</a>. Every company and number in the examples is illustrative.</div>
+</footer>
+</div>
+</body>
+</html>

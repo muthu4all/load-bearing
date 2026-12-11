@@ -1,0 +1,61 @@
+{
+  "spec": "load-bearing/verdict-card",
+  "version": "0.1",
+  "app": {
+    "id": "velmora-benefits-portal",
+    "name": "Benefits portal",
+    "org": "Velmora Public Services",
+    "stack": "Java 8 and Apache Struts 1, one application server",
+    "since": 2012
+  },
+  "surveyed_on": "2026-12-08",
+  "decision": "replace",
+  "line": "A load-bearing wall can't carry agents and can't be fixed in place. Plan the replacement and keep agents away meanwhile.",
+  "walls": {
+    "security": 1,
+    "crypto": 1,
+    "load": 1,
+    "lifecycle": 0,
+    "compliance": 2
+  },
+  "fit_out": {
+    "interfaces": 1,
+    "data": 2,
+    "tests": 1,
+    "observability": 1,
+    "people": 1
+  },
+  "stress": {
+    "holds": 0,
+    "strains": 0,
+    "fails": 7,
+    "failing": [
+      "traffic",
+      "injection",
+      "stolen-key",
+      "harvest",
+      "eol",
+      "new-rule",
+      "expert-leaves"
+    ]
+  },
+  "top_actions": [
+    {
+      "check": "lifecycle",
+      "action": "Replace or re-platform. Patching can't keep up."
+    },
+    {
+      "check": "security",
+      "action": "Move secrets to a vault, rotate them, and give every agent its own identity."
+    },
+    {
+      "check": "crypto",
+      "action": "Build a cryptography inventory and fix the weak spots before anything else."
+    }
+  ],
+  "resurvey_by": null,
+  "signed_by": {
+    "role": "Lead surveyor"
+  },
+  "report_sha256": "397e9e033329b91ea6c4f447eabb5f355354b09a62b659ea71a2ad83d21731b3"
+}

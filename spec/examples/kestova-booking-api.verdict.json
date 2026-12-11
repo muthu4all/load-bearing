@@ -1,0 +1,57 @@
+{
+  "spec": "load-bearing/verdict-card",
+  "version": "0.1",
+  "app": {
+    "id": "kestova-booking-api",
+    "name": "Shipment booking API",
+    "org": "Kestova Group",
+    "stack": "Node.js 16 and Express, PostgreSQL",
+    "since": 2021
+  },
+  "surveyed_on": "2026-12-08",
+  "decision": "upgrade",
+  "line": "Fix the weak walls in place first, then survey again.",
+  "walls": {
+    "security": 1,
+    "crypto": 2,
+    "load": 2,
+    "lifecycle": 1,
+    "compliance": 2
+  },
+  "fit_out": {
+    "interfaces": 3,
+    "data": 3,
+    "tests": 2,
+    "observability": 2,
+    "people": 3
+  },
+  "stress": {
+    "holds": 0,
+    "strains": 4,
+    "fails": 3,
+    "failing": [
+      "injection",
+      "stolen-key",
+      "eol"
+    ]
+  },
+  "top_actions": [
+    {
+      "check": "security",
+      "action": "Move secrets to a vault, rotate them, and give every agent its own identity."
+    },
+    {
+      "check": "lifecycle",
+      "action": "Upgrade the runtime and framework first, then survey again."
+    },
+    {
+      "check": "crypto",
+      "action": "Prove you can swap algorithms: change one in a test environment."
+    }
+  ],
+  "resurvey_by": "2027-03-08",
+  "signed_by": {
+    "role": "Lead surveyor"
+  },
+  "report_sha256": "e6065afe784fcd3f3e85abdad33d3a60d1809996b6937d8790a2482f90ea1c38"
+}

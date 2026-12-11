@@ -1,0 +1,17 @@
+openapi: 3.1.0
+info:
+  title: Order service
+  version: 1.8.0
+paths:
+  /orders/{order_id}:
+    get:
+      operationId: getOrder
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The order

@@ -1,0 +1,58 @@
+{
+  "spec": "load-bearing/verdict-card",
+  "version": "0.1",
+  "app": {
+    "id": "corvalle-deposit-ledger",
+    "name": "Deposit ledger",
+    "org": "Corvalle Bank Group",
+    "stack": "COBOL and CICS on a mainframe, batch overnight",
+    "since": 1991
+  },
+  "surveyed_on": "2026-12-08",
+  "decision": "wrap",
+  "line": "Sound walls, weak reach. Retrofit around it: pin, expose, guard, watch.",
+  "walls": {
+    "security": 3,
+    "crypto": 2,
+    "load": 3,
+    "lifecycle": 3,
+    "compliance": 3
+  },
+  "fit_out": {
+    "interfaces": 1,
+    "data": 3,
+    "tests": 1,
+    "observability": 2,
+    "people": 1
+  },
+  "stress": {
+    "holds": 1,
+    "strains": 2,
+    "fails": 4,
+    "failing": [
+      "traffic",
+      "eol",
+      "new-rule",
+      "expert-leaves"
+    ]
+  },
+  "top_actions": [
+    {
+      "check": "interfaces",
+      "action": "Wrap it: build read-only adapters first (Retrofit)."
+    },
+    {
+      "check": "tests",
+      "action": "Pin today's behavior with characterization tests built from recorded traffic."
+    },
+    {
+      "check": "people",
+      "action": "Pair them with a second person now and write down what they know."
+    }
+  ],
+  "resurvey_by": "2027-06-08",
+  "signed_by": {
+    "role": "Lead surveyor"
+  },
+  "report_sha256": "75118fce88cc6223b36edb0c3005f92b8f753e2ba9736991b04765b496966d7e"
+}

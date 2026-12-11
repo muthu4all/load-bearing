@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://muthu4all.github.io/load-bearing/spec/schemas/scan-result.schema.json",
+  "title": "Load-Bearing scan result",
+  "description": "What an automated scanner (for example lb-scan) found in one code repository: suggested scores for the Survey checks it can see, the findings behind them, and the checks it can't see. A scan is evidence for a survey, never a verdict on its own.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec", "version", "tool", "scanned_at", "target", "checks", "not_seen", "findings"],
+  "properties": {
+    "spec": {"const": "load-bearing/scan-result", "description": "Identifies the document type."},
+    "version": {"const": "0.1", "description": "Spec version this document follows."},
+    "tool": {
+      "type": "object", "additionalProperties": false, "required": ["name", "version"],
+      "description": "The scanner that wrote this file.",
+      "properties": {
+        "name": {"type": "string", "minLength": 1, "description": "Scanner name, e.g. lb-scan."},
+        "version": {"type": "string", "minLength": 1, "description": "Scanner version."}
+      }
+    },
+    "scanned_at": {"type": "string", "format": "date-time", "description": "When the scan ran, ISO 8601 with time zone."},
+    "target": {
+      "type": "object", "additionalProperties": false, "required": ["name", "files_scanned"],
+      "description": "What was scanned. Never an absolute path from the scanning machine.",
+      "properties": {
+        "name": {"type": "string", "minLength": 1, "description": "The repository or folder name."},
+        "commit": {"type": "string", "pattern": "^[a-f0-9]{7,40}$", "description": "Git commit scanned, when the folder is a git repository."},
+        "files_scanned": {"type": "integer", "minimum": 0, "description": "Number of files read."}
+      }
+    },
+    "eol_data": {
+      "type": "object", "additionalProperties": false, "required": ["source", "as_of"],
+      "description": "Where the end-of-life dates came from, and how fresh they are.",
+      "properties": {
+        "source": {"type": "string", "minLength": 1, "description": "e.g. endoflife.date (bundled snapshot) or endoflife.date (online)."},
+        "as_of": {"type": "string", "format": "date", "description": "Date of the end-of-life data."}
+      }
+    },
+    "checks": {
+      "type": "object", "additionalProperties": false, "minProperties": 1,
+      "description": "Suggested scores, one per check the scanner can see. Scanners never suggest 4: a 4 needs evidence a person has checked.",
+      "properties": {
+        "security": {"$ref": "#/$defs/signal"},
+        "crypto": {"$ref": "#/$defs/signal"},
+        "lifecycle": {"$ref": "#/$defs/signal"},
+        "interfaces": {"$ref": "#/$defs/signal"},
+        "tests": {"$ref": "#/$defs/signal"},
+        "observability": {"$ref": "#/$defs/signal"},
+        "people": {"$ref": "#/$defs/signal"}
+      }
+    },
+    "not_seen": {
+      "type": "array", "uniqueItems": true,
+      "items": {"$ref": "#/$defs/check_id"},
+      "description": "Checks this scan can't score; a person has to survey them (usually load, data and compliance)."
+    },
+    "findings": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/finding"},
+      "description": "Everything the scanner flagged, worst first."
+    }
+  },
+  "$defs": {
+    "check_id": {"enum": ["security", "crypto", "load", "lifecycle", "compliance", "interfaces", "data", "tests", "observability", "people"]},
+    "signal": {
+      "type": "object", "additionalProperties": false, "required": ["suggested_score", "summary"],
+      "properties": {
+        "suggested_score": {"type": "integer", "minimum": 0, "maximum": 3, "description": "0 fails with no path, 1 fails with a known path, 2 holds today, 3 ready with care."},
+        "confidence": {"enum": ["low", "medium"], "description": "How much of the check the scanner could see. Never high: code alone can't prove a check."},
+        "summary": {"type": "string", "minLength": 1, "description": "One sentence on why this score."},
+        "finding_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true, "description": "Findings behind the score."}
+      }
+    },
+    "finding": {
+      "type": "object", "additionalProperties": false, "required": ["id", "check", "severity", "title"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[A-Z]{2,4}-[0-9]{3}$", "description": "Stable within the file, e.g. EOL-001, CRY-002, SEC-003."},
+        "check": {"$ref": "#/$defs/check_id"},
+        "severity": {"enum": ["info", "low", "medium", "high", "critical"]},
+        "title": {"type": "string", "minLength": 1, "description": "One line a reader understands, e.g. Node.js 16 has been out of support since 2023-09-11."},
+        "file": {"type": "string", "description": "Path relative to the scanned folder, forward slashes."},
+        "line": {"type": "integer", "minimum": 1},
+        "detail": {"type": "string", "description": "More context. Secret values are never written here, only their kind and location."},
+        "fix": {"type": "string", "description": "The next step."}
+      }
+    }
+  }
+}
